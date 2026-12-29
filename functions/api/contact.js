@@ -23,6 +23,7 @@
 
 const ALLOWED_DESKS = {
   general:      { label: "General correspondence",                     envKey: "INBOX_GENERAL" },
+  acit:         { label: "ACIT Centre courses & admissions",           envKey: "INBOX_GENERAL" },
   defence:      { label: "Defence & national security",                envKey: "INBOX_DEFENCE" },
   partnerships: { label: "Partnerships, JVs & offsets",                envKey: "INBOX_PARTNERSHIPS" },
   consultancy:  { label: "Consultancy & systems integration",          envKey: "INBOX_CONSULTANCY" },
