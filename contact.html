@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="https://i.ibb.co/rfwZ4YPq/white-monogram-01.png">
 <link rel="shortcut icon" href="https://i.ibb.co/rfwZ4YPq/white-monogram-01.png">
 <title>Contact &mdash; TechAdyant</title>
-<meta name="description" content="Contact TechAdyant — route your enquiry to the right desk. Defence programmes, partnerships &amp; offsets, consultancy &amp; systems integration, compliance &amp; legal, or general correspondence.">
+<meta name="description" content="Contact TechAdyant about ACIT courses and admissions, partnerships, or general and compliance queries.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -1316,6 +1316,7 @@
   @media (max-width: 860px)  { .hero-radar { width: 240px; right: -50px; opacity: 0.40; } }
   @media (max-width: 640px)  { .hero-radar { display: none; } }
 </style>
+<style>header.hero { padding-top: 116px; }</style>
 </head>
 <body>
 
@@ -1326,13 +1327,13 @@
       <img src="https://i.ibb.co/WpnqXhP0/techadyant-logo-03.png" alt="TechAdyant">
     </a>
     <ul class="nav-links">
-      <li><a href="/" class="">Home</a></li>
-      <li><a href="/capabilities" class="">Capabilities</a></li>
-      <li><a href="/partnerships" class="">Partnerships</a></li>
-      <li><a href="/leadership" class="">Leadership</a></li>
-      <li><a href="/compliance" class="">Compliance</a></li>
-      <li><a href="/contact" class="is-active">Contact</a></li>
-      <li><a href="https://labs.techadyant.com">Research Labs</a></li>
+    <li><a href="/" class="">Home</a></li>
+    <li><a href="/#courses" class="">Courses</a></li>
+    <li><a href="/partnerships" class="">Partnerships</a></li>
+    <li><a href="/leadership" class="">Leadership</a></li>
+    <li><a href="/compliance" class="">Compliance</a></li>
+    <li><a href="/contact" class="is-active">Contact</a></li>
+    <li><a href="https://labs.techadyant.com">Research Labs</a></li>
     </ul>
     <a class="nav-cta" href="/contact" data-open-form>Enquire &rarr;</a>
     <button class="nav-toggle" type="button" aria-label="Open menu" aria-controls="navDrawer" aria-expanded="false">
@@ -1347,12 +1348,12 @@
 <aside class="nav-drawer" id="navDrawer" role="dialog" aria-modal="true" aria-label="Site menu">
   <ul>
     <li><a href="/" class="">Home</a></li>
-    <li><a href="/capabilities" class="">Capabilities</a></li>
+    <li><a href="/#courses" class="">Courses</a></li>
     <li><a href="/partnerships" class="">Partnerships</a></li>
     <li><a href="/leadership" class="">Leadership</a></li>
     <li><a href="/compliance" class="">Compliance</a></li>
     <li><a href="/contact" class="is-active">Contact</a></li>
-      <li><a href="https://labs.techadyant.com">Research Labs</a></li>
+    <li><a href="https://labs.techadyant.com">Research Labs</a></li>
   </ul>
   <a class="drawer-cta" href="/contact" data-open-form>Enquire &rarr;</a>
 </aside>
@@ -1403,28 +1404,26 @@
           <input name="name" type="text" autocomplete="name" required maxlength="120" placeholder="Ananya Rao">
         </label>
         <label class="enquiry-field">
-          <span class="enquiry-label">Work email <span class="req">*</span></span>
-          <input name="email" type="email" autocomplete="email" required maxlength="200" placeholder="ananya@company.com">
+          <span class="enquiry-label">Email <span class="req">*</span></span>
+          <input name="email" type="email" autocomplete="email" required maxlength="200" placeholder="ananya@example.com">
         </label>
       </div>
       <label class="enquiry-field">
-        <span class="enquiry-label">Organization</span>
-        <input name="organization" type="text" autocomplete="organization" maxlength="200" placeholder="Company or institution">
+        <span class="enquiry-label">College or organisation</span>
+        <input name="organization" type="text" autocomplete="organization" maxlength="200" placeholder="College, ITI or company">
       </label>
       <label class="enquiry-field">
         <span class="enquiry-label">Which desk is this for? <span class="req">*</span></span>
         <select name="desk" id="enquiryDesk" required>
-          <option value="general">General correspondence</option>
           <option value="acit">ACIT Centre &mdash; courses &amp; admissions</option>
-          <option value="defence">Defence programmes</option>
-          <option value="partnerships">Partnerships, JVs &amp; offsets</option>
-          <option value="consultancy">Consultancy &amp; systems integration</option>
-          <option value="compliance">Compliance, legal &amp; audit</option>
+          <option value="partnerships">Industry, college &amp; technology partnerships</option>
+          <option value="general">General correspondence</option>
+          <option value="compliance">Compliance &amp; legal</option>
         </select>
       </label>
       <label class="enquiry-field">
         <span class="enquiry-label">Message <span class="req">*</span> <span class="enquiry-hint">&mdash; a few sentences of context</span></span>
-        <textarea name="message" rows="5" required minlength="20" maxlength="5000" placeholder="Briefly describe the programme, timeline and any disclosure constraints."></textarea>
+        <textarea name="message" rows="5" required minlength="20" maxlength="5000" placeholder="Tell us your qualification or organisation and what you are looking for."></textarea>
       </label>
       <!-- Honeypot: humans never see this; bots fill it and get silently dropped -->
       <div class="enquiry-hp" aria-hidden="true">
@@ -1578,22 +1577,21 @@
 
 <!-- ================= HERO ================= -->
 <header class="hero">
-    <div class="hero-glows"><div class="glow-1"></div><div class="glow-2"></div></div><div class="hero-radar" aria-hidden="true"><div class="radar-screen-bg"></div><div class="radar-tick-wrap"><div class="radar-tick major" style="transform:rotate(0deg)"></div><div class="radar-tick" style="transform:rotate(10deg)"></div><div class="radar-tick" style="transform:rotate(20deg)"></div><div class="radar-tick major" style="transform:rotate(30deg)"></div><div class="radar-tick" style="transform:rotate(40deg)"></div><div class="radar-tick" style="transform:rotate(50deg)"></div><div class="radar-tick major" style="transform:rotate(60deg)"></div><div class="radar-tick" style="transform:rotate(70deg)"></div><div class="radar-tick" style="transform:rotate(80deg)"></div><div class="radar-tick major" style="transform:rotate(90deg)"></div><div class="radar-tick" style="transform:rotate(100deg)"></div><div class="radar-tick" style="transform:rotate(110deg)"></div><div class="radar-tick major" style="transform:rotate(120deg)"></div><div class="radar-tick" style="transform:rotate(130deg)"></div><div class="radar-tick" style="transform:rotate(140deg)"></div><div class="radar-tick major" style="transform:rotate(150deg)"></div><div class="radar-tick" style="transform:rotate(160deg)"></div><div class="radar-tick" style="transform:rotate(170deg)"></div><div class="radar-tick major" style="transform:rotate(180deg)"></div><div class="radar-tick" style="transform:rotate(190deg)"></div><div class="radar-tick" style="transform:rotate(200deg)"></div><div class="radar-tick major" style="transform:rotate(210deg)"></div><div class="radar-tick" style="transform:rotate(220deg)"></div><div class="radar-tick" style="transform:rotate(230deg)"></div><div class="radar-tick major" style="transform:rotate(240deg)"></div><div class="radar-tick" style="transform:rotate(250deg)"></div><div class="radar-tick" style="transform:rotate(260deg)"></div><div class="radar-tick major" style="transform:rotate(270deg)"></div><div class="radar-tick" style="transform:rotate(280deg)"></div><div class="radar-tick" style="transform:rotate(290deg)"></div><div class="radar-tick major" style="transform:rotate(300deg)"></div><div class="radar-tick" style="transform:rotate(310deg)"></div><div class="radar-tick" style="transform:rotate(320deg)"></div><div class="radar-tick major" style="transform:rotate(330deg)"></div><div class="radar-tick" style="transform:rotate(340deg)"></div><div class="radar-tick" style="transform:rotate(350deg)"></div></div><div class="radar-compass"><span class="rN">N</span><span class="rE">E</span><span class="rS">S</span><span class="rW">W</span></div><div class="radar-body"><div class="radar-sweep"></div><div class="radar-arm"></div><div class="radar-cross"></div></div><div class="radar-rings"><span></span><span></span><span></span><span></span></div><div class="radar-pings"><div class="radar-ping"></div><div class="radar-ping"></div></div><div class="radar-center"></div><div class="radar-blips"><div></div><div></div><div></div><div></div></div><div class="radar-hud"><div class="rhud rhud-tl"><span>RANGE</span><strong>50 km</strong></div><div class="rhud rhud-tr"><span>MODE</span><strong>ACTIVE</strong></div><div class="rhud rhud-bl"><span>BEARING</span><strong>270&#xB0;</strong></div><div class="rhud rhud-br"><span>CONTACTS</span><strong>04</strong></div></div><div class="radar-frame"></div></div>
-    <div class="wrap">
+    <div class="hero-glows"><div class="glow-1"></div><div class="glow-2"></div></div><div class="wrap">
     <div class="crumb">
       <a href="/">Home</a>
       <span class="sep">/</span>
       <span class="here">Contact</span>
     </div>
     <div class="eyebrow">Get in touch</div>
-    <h1 class="hero-title">Route your enquiry <em>to the right desk.</em></h1>
+    <h1 class="hero-title">Talk to us about <em>courses and partnerships.</em></h1>
     <p class="hero-sub">
-      We work across defence, dual-use civilian technology, partnerships and consultancy — each with its own review process, disclosure protocol and response cadence. Pick the desk that fits your enquiry and we will reply with the right people on the thread.
+      Students, parents, colleges and companies: pick the option that fits and we will reply.
     </p>
     <div class="hero-meta">
       <span>Response within 3 business days</span>
-      <span>NDA-based first contact</span>
-      <span>Correspondence in English</span>
+      <span>Courses &amp; admissions</span>
+      <span>info@techadyant.com</span>
     </div>
   </div>
 </header>
@@ -1603,54 +1601,34 @@
   <div class="wrap">
     <div class="section-head">
       <div class="kicker">Who to write to</div>
-      <h2>Four desks, one company.</h2>
-      <p class="lede">
-        Writing to the correct inbox shortens the loop — your message lands directly with the reviewer who can act on it, rather than being relayed. If you are unsure, use general correspondence and we will route internally.
-      </p>
+      <h2>Choose your enquiry.</h2>
     </div>
 
     <div class="routes">
-
-      <!-- Defence -->
       <article class="route">
-        <span class="route-tag">Defence programmes</span>
-        <h3 class="route-title">Government, MoD, DPSUs &amp; primes</h3>
-        <p class="route-body">
-          RFIs, RFPs, capability briefings, vendor registrations and programme enquiries from the Ministry of Defence, Defence Public Sector Undertakings, service HQs, DRDO labs and prime contractors. Correspondence on official letterhead preferred for first contact.
-        </p>
-        <button class="route-cta" type="button" data-open-form data-desk="defence">Send an enquiry <span aria-hidden="true">&rarr;</span></button>
+        <span class="route-tag">Courses &amp; admissions</span>
+        <h3 class="route-title">Students &amp; professionals</h3>
+        <p class="route-body">Questions about ACIT courses, eligibility and admissions. Tell us your qualification and the lab or course that interests you.</p>
+        <button class="route-cta" type="button" data-open-form data-desk="acit">Send an enquiry <span aria-hidden="true">&rarr;</span></button>
       </article>
-
-      <!-- Partnerships -->
       <article class="route">
-        <span class="route-tag">Partnerships, JVs &amp; offsets</span>
-        <h3 class="route-title">Foreign OEMs, research institutions &amp; industry partners</h3>
-        <p class="route-body">
-          Joint venture discussions, technology transfer, Make-in-India execution partnerships, Defence Acquisition Procedure offsets and strategic collaborations. Please indicate programme, geography and whether an NDA is already in place.
-        </p>
+        <span class="route-tag">Partnerships</span>
+        <h3 class="route-title">Industry, colleges &amp; technology providers</h3>
+        <p class="route-body">Internships, hiring, staff training, college programmes and technology collaboration.</p>
         <button class="route-cta" type="button" data-open-form data-desk="partnerships">Send an enquiry <span aria-hidden="true">&rarr;</span></button>
       </article>
-
-      <!-- Consultancy -->
       <article class="route">
-        <span class="route-tag">Consultancy &amp; systems integration</span>
-        <h3 class="route-title">Civilian infrastructure, enterprise &amp; institutional clients</h3>
-        <p class="route-body">
-          Scoping conversations for consultancy engagements, systems integration, turnkey delivery and sustainment contracts across infrastructure, green energy, drone technology, agri-tech and skills development programmes.
-        </p>
-        <button class="route-cta" type="button" data-open-form data-desk="consultancy">Send an enquiry <span aria-hidden="true">&rarr;</span></button>
+        <span class="route-tag">General</span>
+        <h3 class="route-title">Everything else</h3>
+        <p class="route-body">Media, visits and general questions.</p>
+        <button class="route-cta" type="button" data-open-form data-desk="general">Send an enquiry <span aria-hidden="true">&rarr;</span></button>
       </article>
-
-      <!-- Compliance -->
       <article class="route">
-        <span class="route-tag">Compliance, legal &amp; audit</span>
-        <h3 class="route-title">Registrations, diligence, legal &amp; regulatory</h3>
-        <p class="route-body">
-          Requests for the compliance evidence pack, legal notices, diligence questionnaires, export-control and end-use correspondence, quality audits and regulatory enquiries. Replies require NDA or mutual non-disclosure in most cases.
-        </p>
+        <span class="route-tag">Compliance &amp; legal</span>
+        <h3 class="route-title">Registrations &amp; legal</h3>
+        <p class="route-body">Registration details, data-protection requests and legal correspondence.</p>
         <button class="route-cta" type="button" data-open-form data-desk="compliance">Send an enquiry <span aria-hidden="true">&rarr;</span></button>
       </article>
-
     </div>
   </div>
 </section>
@@ -1661,31 +1639,29 @@
     <div class="section-head">
       <div class="kicker">First-contact protocol</div>
       <h2>How we handle your enquiry.</h2>
-      <p class="lede">
-        A small, deliberate sequence keeps the review disciplined — especially for enquiries that will eventually touch classified programmes, export-controlled technology or contractual commitments.
-      </p>
+      
     </div>
 
     <div class="proto-grid">
       <div class="proto-step">
         <span class="proto-num">Step 01</span>
-        <h3 class="proto-title">Acknowledgement</h3>
-        <p class="proto-body">Within three business days we acknowledge receipt, confirm the right internal owner and indicate whether we need an NDA before proceeding further.</p>
+        <h3 class="proto-title">Send your enquiry</h3>
+        <p class="proto-body">Use the form or email us, with a few lines about what you need.</p>
       </div>
       <div class="proto-step">
         <span class="proto-num">Step 02</span>
-        <h3 class="proto-title">Scoping call</h3>
-        <p class="proto-body">A short scoping conversation — typically video — to understand the programme, your timelines, sensitivities and what a good next step looks like for both sides.</p>
+        <h3 class="proto-title">We acknowledge</h3>
+        <p class="proto-body">We aim to reply within three business days.</p>
       </div>
       <div class="proto-step">
         <span class="proto-num">Step 03</span>
-        <h3 class="proto-title">Written brief</h3>
-        <p class="proto-body">Under mutual NDA where required, we share a written brief covering relevant capability, team, references and compliance posture — tuned to your enquiry rather than generic.</p>
+        <h3 class="proto-title">We follow up</h3>
+        <p class="proto-body">A call or email to answer your questions.</p>
       </div>
       <div class="proto-step">
         <span class="proto-num">Step 04</span>
-        <h3 class="proto-title">Engagement</h3>
-        <p class="proto-body">If there is mutual fit, we move to a structured engagement — MoU, pilot, feasibility contract or full commercial agreement — with clear deliverables, milestones and owners.</p>
+        <h3 class="proto-title">Stay informed</h3>
+        <p class="proto-body">Admission details will be shared once they are announced.</p>
       </div>
     </div>
   </div>
@@ -1736,17 +1712,9 @@
             <span class="hours-key">Email acknowledgement</span>
             <span class="hours-val">Within 3 business days</span>
           </li>
-          <li class="hours-row">
-            <span class="hours-key">Scoping call</span>
-            <span class="hours-val">Within 10 business days</span>
-          </li>
-          <li class="hours-row">
-            <span class="hours-key">Written brief (post&ndash;NDA)</span>
-            <span class="hours-val">Within 3 weeks</span>
-          </li>
         </ul>
         <div class="hours-note">
-          Gazetted holidays, closure windows around government fiscal year-end and active review cycles may extend these windows. We will say so in our acknowledgement rather than go silent.
+          Holidays may extend these times.
         </div>
       </div>
     </div>
@@ -1760,21 +1728,21 @@
       <div class="kicker">What to include</div>
       <h2>Helpful context in a first email.</h2>
       <p class="lede">
-        You do not need to share anything confidential on first contact. A short, structured message helps us route correctly and reply with substance rather than boilerplate.
+        A short message with these details helps us reply properly.
       </p>
     </div>
 
     <div class="disclosure-inner">
       <div class="disc-block">
-        <h3>Please include, where possible</h3>
+        <h3>Please include</h3>
         <p>
-          Your organisation and role; the programme, product or problem area; whether the enquiry is pre&ndash;RFI, RFI/RFP, feasibility or execution; any compliance, export-control or security classification that shapes the conversation; and your preferred timeline.
+          Your name and town; your qualification or organisation; the lab or course you are interested in; and any question you have about eligibility or timing.
         </p>
       </div>
       <div class="disc-block">
-        <h3>Please do not send, on first contact</h3>
+        <h3>Please do not send</h3>
         <p>
-          Classified material, export-controlled technical data, third-party confidential information, or anything covered by an existing NDA with another party. <em>We will set up the right channel &mdash; secure email, courier or in-person &mdash; before any of that moves.</em>
+          Aadhaar or PAN numbers, bank or payment details, or copies of identity documents. <em>We do not ask for any of these through this website.</em>
         </p>
       </div>
     </div>
@@ -1787,12 +1755,12 @@
     <div class="kicker" style="color: var(--brass-glow);">Start the conversation</div>
     <h2>Ready when you are.</h2>
     <p>
-      If you are unsure which desk is right, use general correspondence. We would rather route your enquiry internally than have it sit in the wrong inbox.
+      If you are unsure which option to choose, pick general correspondence and we will pass it on.
     </p>
     <div class="cta-row">
       <button class="btn btn-primary" type="button" data-open-form>Open enquiry form <span aria-hidden="true">&rarr;</span></button>
-      <a class="btn btn-ghost" href="/partnerships">Partnerships &amp; offsets</a>
-      <a class="btn btn-ghost" href="/compliance">Compliance posture</a>
+      <a class="btn btn-ghost" href="/partnerships">Partnerships</a>
+      <a class="btn btn-ghost" href="/compliance">Compliance</a>
     </div>
   </div>
 </section>
@@ -1805,19 +1773,19 @@
       <div class="foot-brand">
         <img src="https://i.ibb.co/spDQR569/techadyant-logo-02.png" alt="TechAdyant">
       </div>
-      <p class="foot-tag">Engineering reliable electronic, embedded and mechanical systems for India&rsquo;s defence, national security and civilian critical infrastructure.</p>
+      <p class="foot-tag">Hands-on training in niche and emerging technologies, built around what industry needs.</p>
     </div>
 
     <div class="foot-col">
       <h4>Explore</h4>
       <ul>
         <li><a href="/">Home</a></li>
-        <li><a href="/capabilities">Capabilities</a></li>
+        <li><a href="/#courses">Courses</a></li>
         <li><a href="/partnerships">Partnerships</a></li>
         <li><a href="/leadership">Leadership</a></li>
         <li><a href="/compliance">Compliance</a></li>
         <li><a href="/contact">Contact</a></li>
-      <li><a href="https://labs.techadyant.com">Research Labs</a></li>
+        <li><a href="https://labs.techadyant.com">Research Labs</a></li>
       </ul>
     </div>
 

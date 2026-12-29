@@ -9,7 +9,17 @@
 /home.html         /                         301
 
 # Legacy spelling variants -> canonical
-/capability        /capabilities             301
+/capability        /                  301
 /partners          /partnerships             301
 /about             /leadership               301
 /team              /leadership               301
+
+# Pages retired when the site moved to training
+/capabilities      /                  301
+/capabilities.html /                  301
+/defence           /                  301
+/defence.html      /                  301
+/dual-use          /                  301
+/dual-use.html     /                  301
+/consultancy       /                  301
+/consultancy.html  /                  301

@@ -12,9 +12,7 @@
  *   FROM_EMAIL            Plain text. Must be on a domain you've verified on Resend.
  *                         Until techadyant.com is verified, use: "TechAdyant <onboarding@resend.dev>"
  *   INBOX_GENERAL         Plain text. e.g. info@techadyant.com
- *   INBOX_DEFENCE         Plain text. e.g. defence@techadyant.com
  *   INBOX_PARTNERSHIPS    Plain text. e.g. partnerships@techadyant.com
- *   INBOX_CONSULTANCY     Plain text. e.g. consultancy@techadyant.com
  *   INBOX_COMPLIANCE      Plain text. e.g. compliance@techadyant.com
  *
  * Bound to the same project as the static site, so it lives at /api/contact
@@ -24,10 +22,8 @@
 const ALLOWED_DESKS = {
   general:      { label: "General correspondence",                     envKey: "INBOX_GENERAL" },
   acit:         { label: "ACIT Centre courses & admissions",           envKey: "INBOX_GENERAL" },
-  defence:      { label: "Defence & national security",                envKey: "INBOX_DEFENCE" },
-  partnerships: { label: "Partnerships, JVs & offsets",                envKey: "INBOX_PARTNERSHIPS" },
-  consultancy:  { label: "Consultancy & systems integration",          envKey: "INBOX_CONSULTANCY" },
-  compliance:   { label: "Compliance, legal & audit",                  envKey: "INBOX_COMPLIANCE" },
+  partnerships: { label: "Industry, college & technology partnerships",                envKey: "INBOX_PARTNERSHIPS" },
+  compliance:   { label: "Compliance & legal",                  envKey: "INBOX_COMPLIANCE" },
 };
 
 const MAX_LEN = {
