@@ -1415,6 +1415,29 @@
   .acit-faq summary { cursor: pointer; font-weight: 600; color: var(--ink); }
   @media (max-width: 760px) { .acit-lab-head { grid-template-columns: 1fr; } }
 </style>
+<style>
+  /* ACIT hero: full-width campus render with a slow zoom */
+  header.hero.acit-hero { display: flex; flex-direction: column; padding: 0 0 48px; overflow: hidden; }
+  header.hero.acit-hero::after { display: none; }
+  .acit-hero-media { position: relative; margin: 0; height: clamp(280px, 46vh, 460px); overflow: hidden; }
+  .acit-hero-media img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 8% 50%; transform-origin: 28% 55%; animation: acit-drift 24s ease-in-out infinite alternate; }
+  .acit-hero-media::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgba(5,38,46,.88) 0, rgba(5,38,46,0) 105px, rgba(5,38,46,0) 72%, rgba(5,38,46,.9) 100%); }
+  .acit-hero-media figcaption { position: absolute; right: 12px; bottom: 8px; left: 12px; z-index: 1; font-size: 11.5px; text-align: right; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,.8); }
+  header.hero.acit-hero > .wrap { padding-top: 24px; }
+  @keyframes acit-drift { from { transform: scale(1); } to { transform: scale(1.09); } }
+  @media (min-width: 960px) {
+    header.hero.acit-hero { justify-content: center; min-height: max(640px, 100vh); padding: 100px 0 56px; }
+    .acit-hero-media { position: absolute; inset: 0; height: auto; z-index: 0; }
+    .acit-hero-media img { object-position: 0 60%; }
+    .acit-hero-media::after { background:
+      linear-gradient(180deg, rgba(5,38,46,.85) 0, rgba(5,38,46,0) 140px),
+      linear-gradient(270deg, rgba(5,38,46,.95) 0, rgba(5,38,46,.9) 44%, rgba(5,38,46,0) 64%); }
+    header.hero.acit-hero > .wrap { width: 100%; padding-top: 0; display: flex; flex-direction: column; align-items: flex-start; padding-left: max(24px, 52%); max-width: none; padding-right: max(24px, calc((100% - 1280px) / 2)); box-sizing: border-box; }
+    .acit-hero h1.hero-title { font-size: clamp(32px, 3.6vw, 56px); }
+  }
+  @media (prefers-reduced-motion: reduce) { .acit-hero-media img { animation: none; } }
+</style>
 </head>
 <body>
 
@@ -1675,6 +1698,10 @@
 
 <!-- HERO -->
 <header class="hero acit-hero">
+  <figure class="acit-hero-media">
+    <img src="/assets/acit/campus.jpg" alt="Aerial artist's impression of the ACIT campus: main building, entry and exit gates, parking, garden and demonstration plots" width="1600" height="841" fetchpriority="high">
+    <figcaption>Artist&rsquo;s impression of the proposed campus. The final design may differ.</figcaption>
+  </figure>
   <div class="wrap">
     <div class="eyebrow">Vijayapura, Karnataka &middot; MoA signed 28 December 2026</div>
     <h1 class="hero-title">AI Powered Centre for Innovation &amp; Training <em>(ACIT)</em></h1>
@@ -1683,10 +1710,6 @@
       <a class="btn btn-primary" href="#enquire-acit" data-open-form data-desk="acit">Register your interest <span class="arrow">&rarr;</span></a>
       <a class="btn btn-ghost" href="#courses">See all courses <span class="arrow">&rarr;</span></a>
     </div>
-    <figure class="acit-figure">
-      <img src="/assets/acit/campus.jpg" alt="Aerial artist's impression of the ACIT campus: main building, entry and exit gates, parking, garden and demonstration plots" width="1600" height="841">
-      <figcaption>Artist&rsquo;s impression of the proposed campus. The final design may differ.</figcaption>
-    </figure>
   </div>
 </header>
 
