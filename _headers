@@ -16,3 +16,11 @@
 # Short cache for HTML so edits propagate fast
 /*.html
   Cache-Control: public, max-age=300, must-revalidate
+
+# Build sources, not pages
+/partials/*
+  X-Robots-Tag: noindex
+/tools/*
+  X-Robots-Tag: noindex
+/supabase/*
+  X-Robots-Tag: noindex

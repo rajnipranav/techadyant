@@ -23,3 +23,9 @@
 /dual-use.html     /                  301
 /consultancy       /                  301
 /consultancy.html  /                  301
+
+# Short addresses for the centre
+/coe               /centre-of-excellence/   301
+/acit              /centre-of-excellence/   301
+/centre            /centre-of-excellence/   301
+/centre/           /centre-of-excellence/   301
