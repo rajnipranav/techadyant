@@ -338,3 +338,16 @@ header.hero { padding-top: 116px; }
 .if-status { color: #B42318; font-weight: 600; min-height: 1.5em; }
 .if-thanks { background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--brass); border-radius: var(--radius); padding: 28px; }
 .if-thanks h3 { font-family: "Fraunces", Georgia, serif; margin: 0 0 8px; font-size: 24px; color: var(--ink); }
+
+/* Careers hub */
+.c-empty { border: 1px dashed #94A3B8; border-radius: var(--radius); padding: 24px; max-width: 720px; }
+.c-card .c-foot { font-size: 12.5px; margin-top: 10px; }
+.c-card p a { text-decoration: underline; }
+header.hero .hero-sub a { color: #fff; text-decoration: underline; }
+.if-areas { border: 0; padding: 0; margin: 18px 0; display: flex; flex-wrap: wrap; gap: 10px 22px; }
+.if-areas legend { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+.if-areas label { display: flex; gap: 8px; align-items: center; font-size: 15px; }
+.if-areas input { width: 18px; height: 18px; }
+#guardianFields[hidden] { display: none; }
+#guardianFields { margin-top: 4px; }
+.section-lead + .interest-form { margin-top: 24px; }

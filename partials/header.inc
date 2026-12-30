@@ -8,6 +8,7 @@
     <li><a href="/">Home</a></li>
     <li><a href="/centre-of-excellence/">Centre of Excellence</a></li>
     <li><a href="/courses">Courses</a></li>
+    <li><a href="/careers/">Careers</a></li>
     <li><a href="/partnerships">Partnerships</a></li>
     <li><a href="/leadership">Leadership</a></li>
     <li><a href="/compliance">Compliance</a></li>
@@ -29,6 +30,7 @@
     <li><a href="/">Home</a></li>
     <li><a href="/centre-of-excellence/">Centre of Excellence</a></li>
     <li><a href="/courses">Courses</a></li>
+    <li><a href="/careers/">Careers</a></li>
     <li><a href="/partnerships">Partnerships</a></li>
     <li><a href="/leadership">Leadership</a></li>
     <li><a href="/compliance">Compliance</a></li>
