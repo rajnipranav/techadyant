@@ -12,6 +12,7 @@
  *   FROM_EMAIL            Plain text. Must be on a domain you've verified on Resend.
  *                         Until techadyant.com is verified, use: "TechAdyant <onboarding@resend.dev>"
  *   INBOX_GENERAL         Plain text. e.g. info@techadyant.com
+ *   INBOX_ACIT            Plain text. ACIT course enquiries (falls back to INBOX_GENERAL)
  *   INBOX_PARTNERSHIPS    Plain text. e.g. partnerships@techadyant.com
  *   INBOX_COMPLIANCE      Plain text. e.g. compliance@techadyant.com
  *
@@ -21,7 +22,7 @@
 
 const ALLOWED_DESKS = {
   general:      { label: "General correspondence",                     envKey: "INBOX_GENERAL" },
-  acit:         { label: "ACIT Centre courses & admissions",           envKey: "INBOX_GENERAL" },
+  acit:         { label: "ACIT Centre courses & admissions",           envKey: "INBOX_ACIT" },
   partnerships: { label: "Industry, college & technology partnerships",                envKey: "INBOX_PARTNERSHIPS" },
   compliance:   { label: "Compliance & legal",                  envKey: "INBOX_COMPLIANCE" },
 };
