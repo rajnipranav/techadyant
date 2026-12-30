@@ -377,3 +377,5 @@ body.nav-locked .site-nav { z-index: 80; }
 .nav-toggle[aria-expanded="true"]::after { content: "\00d7"; font: 400 30px/1 "Inter", sans-serif; }
 .centre-actions { align-items: center; }
 .acit-jump.centre-actions a.btn { border-color: transparent; background: var(--brass); color: #1b1508; }
+.top .ext { font-size: 12px; opacity: .8; }
+.nav-drawer a.top { justify-content: flex-start; gap: 7px; box-sizing: border-box; text-decoration: none; }

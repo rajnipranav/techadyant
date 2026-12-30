@@ -16,12 +16,7 @@
         <!-- later, when the pages exist: Admissions &amp; FAQ, Facilities -->
       </ul>
     </li>
-    <li class="has-sub" data-section="labs">
-      <button type="button" class="top sub-top" aria-expanded="false" aria-controls="nav-labs">Research <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
-      <ul class="sub" id="nav-labs">
-        <li><a href="https://labs.techadyant.com"><strong>Techadyant Research Labs <span aria-hidden="true">&#8599;</span><span class="vh"> (external site)</span></strong><span>Reports and Signals, on our research site</span></a></li>
-      </ul>
-    </li>
+    <li><a class="top" href="https://labs.techadyant.com">Research <span class="ext" aria-hidden="true">&#8599;</span><span class="vh"> (opens the Research Labs site)</span></a></li>
     <li class="has-sub" data-section="about">
       <button type="button" class="top sub-top" aria-expanded="false" aria-controls="nav-about">About <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
       <ul class="sub" id="nav-about">
@@ -54,12 +49,7 @@
         <!-- later, when the pages exist: Admissions &amp; FAQ, Facilities -->
       </ul>
     </li>
-    <li class="has-sub" data-section="labs">
-      <button type="button" class="top sub-top" aria-expanded="false" aria-controls="drawer-labs">Research <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
-      <ul class="sub" id="drawer-labs">
-        <li><a href="https://labs.techadyant.com"><strong>Techadyant Research Labs <span aria-hidden="true">&#8599;</span><span class="vh"> (external site)</span></strong><span>Reports and Signals, on our research site</span></a></li>
-      </ul>
-    </li>
+    <li><a class="top" href="https://labs.techadyant.com">Research <span class="ext" aria-hidden="true">&#8599;</span><span class="vh"> (opens the Research Labs site)</span></a></li>
     <li class="has-sub" data-section="about">
       <button type="button" class="top sub-top" aria-expanded="false" aria-controls="drawer-about">About <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
       <ul class="sub" id="drawer-about">
