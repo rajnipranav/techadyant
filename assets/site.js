@@ -14,7 +14,11 @@ document.addEventListener('click', function(e){
   var path = location.pathname.replace(/\.html$/, '').replace(/\/index$/, '/') || '/';
   document.querySelectorAll('.nav-links a, .nav-drawer li a').forEach(function(a){
     var href = a.getAttribute('href');
-    if (href === path || (href.length > 1 && href.slice(-1) === '/' && path.indexOf(href) === 0)) { a.classList.add('is-active'); a.setAttribute('aria-current', 'page'); }
+    if (href === path || (href.length > 1 && href.slice(-1) === '/' && path.indexOf(href) === 0 && !(a.closest('.sub') && href === '/centre-of-excellence/'))) { a.classList.add('is-active'); a.setAttribute('aria-current', 'page'); }
+  });
+  // light up the parent of the page you are on
+  document.querySelectorAll('.nav-links .has-sub').forEach(function(li){
+    if (li.querySelector('.sub a.is-active')) li.querySelector('.sub-top').classList.add('is-active');
   });
   var year = document.getElementById('foot-year');
   if (year) year.textContent = new Date().getFullYear();
@@ -44,7 +48,7 @@ document.addEventListener('click', function(e){
     if (e.key === 'Escape' && drawer.classList.contains('is-open')) setOpen(false);
   });
   window.addEventListener('resize', function(){
-    if (window.innerWidth >= 1180) setOpen(false);
+    if (window.innerWidth >= 1024) setOpen(false);
   });
 })();
 

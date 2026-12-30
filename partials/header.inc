@@ -6,14 +6,23 @@
     </a>
     <ul class="nav-links">
     <li><a href="/">Home</a></li>
-    <li><a href="/centre-of-excellence/">Centre of Excellence</a></li>
-    <li><a href="/courses">Courses</a></li>
-    <li><a href="/careers/">Careers</a></li>
+    <li class="has-sub"><a class="sub-top" href="/centre-of-excellence/">Centre of Excellence</a>
+      <ul class="sub">
+        <li><a href="/centre-of-excellence/">Overview</a></li>
+        <li><a href="/courses">Courses</a></li>
+        <li><a href="/careers/">Careers</a></li>
+        <li><a href="/centre-of-excellence/updates/">Updates</a></li>
+      </ul>
+    </li>
     <li><a href="/partnerships">Partnerships</a></li>
-    <li><a href="/leadership">Leadership</a></li>
-    <li><a href="/compliance">Compliance</a></li>
-    <li><a href="/contact">Contact</a></li>
+    <li class="has-sub"><a class="sub-top" href="/leadership">About</a>
+      <ul class="sub">
+        <li><a href="/leadership">Leadership</a></li>
+        <li><a href="/compliance">Compliance</a></li>
+      </ul>
+    </li>
     <li><a href="https://labs.techadyant.com">Research Labs</a></li>
+    <li><a href="/contact">Contact</a></li>
     </ul>
     <a class="nav-cta" href="/centre-of-excellence/#register">Register interest &rarr;</a>
     <button class="nav-toggle" type="button" aria-label="Open menu" aria-controls="navDrawer" aria-expanded="false">
@@ -28,14 +37,23 @@
 <aside class="nav-drawer" id="navDrawer" role="dialog" aria-modal="true" aria-label="Site menu">
   <ul>
     <li><a href="/">Home</a></li>
-    <li><a href="/centre-of-excellence/">Centre of Excellence</a></li>
-    <li><a href="/courses">Courses</a></li>
-    <li><a href="/careers/">Careers</a></li>
+    <li class="has-sub"><a class="sub-top" href="/centre-of-excellence/">Centre of Excellence</a>
+      <ul class="sub">
+        <li><a href="/centre-of-excellence/">Overview</a></li>
+        <li><a href="/courses">Courses</a></li>
+        <li><a href="/careers/">Careers</a></li>
+        <li><a href="/centre-of-excellence/updates/">Updates</a></li>
+      </ul>
+    </li>
     <li><a href="/partnerships">Partnerships</a></li>
-    <li><a href="/leadership">Leadership</a></li>
-    <li><a href="/compliance">Compliance</a></li>
-    <li><a href="/contact">Contact</a></li>
+    <li class="has-sub"><a class="sub-top" href="/leadership">About</a>
+      <ul class="sub">
+        <li><a href="/leadership">Leadership</a></li>
+        <li><a href="/compliance">Compliance</a></li>
+      </ul>
+    </li>
     <li><a href="https://labs.techadyant.com">Research Labs</a></li>
+    <li><a href="/contact">Contact</a></li>
   </ul>
   <a class="drawer-cta" href="/centre-of-excellence/#register">Register interest &rarr;</a>
 </aside>
