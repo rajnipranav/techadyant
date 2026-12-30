@@ -14,14 +14,69 @@ document.addEventListener('click', function(e){
   var path = location.pathname.replace(/\.html$/, '').replace(/\/index$/, '/') || '/';
   document.querySelectorAll('.nav-links a, .nav-drawer li a').forEach(function(a){
     var href = a.getAttribute('href');
-    if (href === path || (href.length > 1 && href.slice(-1) === '/' && path.indexOf(href) === 0 && !(a.closest('.sub') && href === '/centre-of-excellence/'))) { a.classList.add('is-active'); a.setAttribute('aria-current', 'page'); }
+    // the careers hub has pages below it; the centre overview must not light up for Updates
+    if (href === path || (href === '/careers/' && path.indexOf(href) === 0)) { a.classList.add('is-active'); a.setAttribute('aria-current', 'page'); }
   });
-  // light up the parent of the page you are on
-  document.querySelectorAll('.nav-links .has-sub').forEach(function(li){
-    if (li.querySelector('.sub a.is-active')) li.querySelector('.sub-top').classList.add('is-active');
-  });
+  var section = /^\/(centre-of-excellence|courses|careers)(\/|$)/.test(path) ? 'acit' : /^\/(leadership|partnerships|compliance|contact|privacy)$/.test(path) ? 'about' : '';
+  if (section) document.querySelectorAll('[data-section="' + section + '"] > .sub-top').forEach(function(t){ t.classList.add('is-active'); });
   var year = document.getElementById('foot-year');
   if (year) year.textContent = new Date().getFullYear();
+})();
+
+/* Menu panels: open on hover or click, work from the keyboard. */
+(function(){
+  function set(li, open){
+    li.classList.toggle('is-open', open);
+    li.querySelector('.sub-top').setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (!open) li.removeAttribute('data-hover');
+  }
+
+  var bar = [].slice.call(document.querySelectorAll('.nav-links .has-sub'));
+  var tops = [].slice.call(document.querySelectorAll('.nav-links .top'));
+  function closeAll(except){ bar.forEach(function(li){ if (li !== except) set(li, false); }); }
+  bar.forEach(function(li){
+    var button = li.querySelector('.sub-top');
+    var items = [].slice.call(li.querySelectorAll('.sub a'));
+    var timer;
+    li.addEventListener('pointerenter', function(e){
+      if (e.pointerType !== 'mouse') return;
+      clearTimeout(timer);
+      if (li.classList.contains('is-open')) return;
+      closeAll(li); set(li, true); li.setAttribute('data-hover', '');
+    });
+    li.addEventListener('pointerleave', function(e){
+      if (e.pointerType === 'mouse') timer = setTimeout(function(){ set(li, false); }, 150);
+    });
+    button.addEventListener('click', function(){
+      // a click on a panel that hovering opened keeps it open
+      var open = li.hasAttribute('data-hover') || !li.classList.contains('is-open');
+      closeAll(li); set(li, open); li.removeAttribute('data-hover');
+    });
+    li.addEventListener('focusout', function(e){ if (e.relatedTarget && !li.contains(e.relatedTarget)) set(li, false); });
+    li.addEventListener('keydown', function(e){
+      var at = items.indexOf(document.activeElement);
+      if (e.key === 'Escape') { set(li, false); button.focus(); }
+      else if (e.key === 'ArrowDown') { e.preventDefault(); set(li, true); items[(at + 1) % items.length].focus(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); set(li, true); items[at <= 0 ? items.length - 1 : at - 1].focus(); }
+    });
+  });
+  // left and right move along the bar
+  tops.forEach(function(top, i){
+    top.addEventListener('keydown', function(e){
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault(); closeAll();
+      tops[(i + (e.key === 'ArrowRight' ? 1 : tops.length - 1)) % tops.length].focus();
+    });
+  });
+  document.addEventListener('click', function(e){ if (!e.target.closest('.nav-links')) closeAll(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeAll(); });
+
+  // Phone drawer: the sections are accordions; the one you are in starts open.
+  document.querySelectorAll('.nav-drawer .has-sub').forEach(function(li){
+    var button = li.querySelector('.sub-top');
+    if (button.classList.contains('is-active')) set(li, true);
+    button.addEventListener('click', function(){ set(li, !li.classList.contains('is-open')); });
+  });
 })();
 
 (function(){
@@ -48,7 +103,7 @@ document.addEventListener('click', function(e){
     if (e.key === 'Escape' && drawer.classList.contains('is-open')) setOpen(false);
   });
   window.addEventListener('resize', function(){
-    if (window.innerWidth >= 1024) setOpen(false);
+    if (window.innerWidth >= 860) setOpen(false);
   });
 })();
 
