@@ -12,7 +12,6 @@
  *   FROM_EMAIL            Plain text. Must be on a domain you've verified on Resend.
  *                         Until techadyant.com is verified, use: "TechAdyant <onboarding@resend.dev>"
  *   INBOX_GENERAL         Plain text. e.g. info@techadyant.com
- *   INBOX_ACIT            Plain text. ACIT course enquiries (falls back to INBOX_GENERAL)
  *   INBOX_PARTNERSHIPS    Plain text. e.g. partnerships@techadyant.com
  *   INBOX_COMPLIANCE      Plain text. e.g. compliance@techadyant.com
  *
@@ -22,10 +21,14 @@
 
 const ALLOWED_DESKS = {
   general:      { label: "General correspondence",                     envKey: "INBOX_GENERAL" },
-  acit:         { label: "ACIT Centre courses & admissions",           envKey: "INBOX_ACIT" },
+  acit:         { label: "ACIT Centre courses & admissions",           envKey: "INBOX_GENERAL" },
   partnerships: { label: "Industry, college & technology partnerships",                envKey: "INBOX_PARTNERSHIPS" },
   compliance:   { label: "Compliance & legal",                  envKey: "INBOX_COMPLIANCE" },
 };
+
+const PROGRAMMES = { ai: "AI and Quantum Computing Lab", drone: "Drone and Smart Manufacturing Lab", re: "Reverse Engineering Lab", agri: "Agri Tech Lab (CIDSA)", unsure: "Not sure yet" };
+const EDUCATION  = { school: "Class 10 or 12", iti: "ITI", diploma: "Diploma / polytechnic", degree: "Degree or higher", other: "Other" };
+const ROLES      = { student: "Student", graduate: "Graduate", professional: "Working professional", parent: "Parent", msme: "MSME or start-up", employer: "Employer", institution: "Institution" };
 
 const MAX_LEN = {
   name: 120,
@@ -86,6 +89,17 @@ async function sendEmail(env, { to, replyTo, subject, html, text }) {
   return res.json();
 }
 
+function interestMail({ name, email, details }) {
+  const rows = [["Name", name], ["Email", email || "not given"], ...details];
+  return {
+    subject: `[ACIT register interest] ${name}`,
+    html: "<h2>New ACIT interest registration</h2><table>" +
+      rows.map(([k, v]) => `<tr><td style="padding:4px 16px 4px 0">${escapeHtml(k)}</td><td>${escapeHtml(v)}</td></tr>`).join("") +
+      "</table>",
+    text: ["New ACIT interest registration", "", ...rows.map(([k, v]) => `${k}: ${v}`)].join("\n"),
+  };
+}
+
 export async function onRequestPost({ request, env }) {
   // Parse + sanity-check input
   let payload;
@@ -106,15 +120,40 @@ export async function onRequestPost({ request, env }) {
   // Honeypot — if a bot filled the hidden field, silently 200 (don't tip them off)
   if (honeypot) return json({ ok: true });
 
-  // Required field validation
-  if (!name)    return json({ ok: false, error: "Please share your name." }, 400);
-  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
-                return json({ ok: false, error: "Please share a valid email." }, 400);
-  if (!message) return json({ ok: false, error: "Please include a short message." }, 400);
-  if (message.length < 20)
-                return json({ ok: false, error: "Please include a few sentences so we can route it correctly." }, 400);
+  // Register-interest form: its own fields, no message, email optional.
+  const interest = payload.type === "interest";
+  let details = [];
+  if (interest) {
+    const pick = (map, v) => (Object.prototype.hasOwnProperty.call(map, v) ? map[v] : "");
+    const mobile    = String(payload.mobile   || "").trim().slice(0, 20);
+    const district  = String(payload.district || "").trim().slice(0, 80);
+    const programme = pick(PROGRAMMES, String(payload.programme || ""));
+    const education = pick(EDUCATION,  String(payload.education || ""));
+    const role      = pick(ROLES,      String(payload.role      || ""));
+    const digits = mobile.replace(/\D/g, "").length;
+    if (!name)    return json({ ok: false, error: "Please share your name." }, 400);
+    if (!/^[0-9+()\- ]+$/.test(mobile) || digits < 10 || digits > 15)
+                  return json({ ok: false, error: "Please share a valid mobile number." }, 400);
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+                  return json({ ok: false, error: "Please check the email address, or leave it blank." }, 400);
+    if (!district || !programme || !education || !role)
+                  return json({ ok: false, error: "Please fill in every field marked *." }, 400);
+    if (payload.consent !== true)
+                  return json({ ok: false, error: "Please tick the consent box so we can contact you." }, 400);
+    details = [["Mobile", mobile], ["District", district], ["Programme", programme], ["Education", education], ["I am a", role], ["Consent", "Given on the website"]];
+  }
 
-  const desk = ALLOWED_DESKS[deskKey] || ALLOWED_DESKS.general;
+  if (!interest) {
+    // Required field validation
+    if (!name)    return json({ ok: false, error: "Please share your name." }, 400);
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+                  return json({ ok: false, error: "Please share a valid email." }, 400);
+    if (!message) return json({ ok: false, error: "Please include a short message." }, 400);
+    if (message.length < 20)
+                  return json({ ok: false, error: "Please include a few sentences so we can route it correctly." }, 400);
+  }
+
+  const desk = interest ? ALLOWED_DESKS.acit : (ALLOWED_DESKS[deskKey] || ALLOWED_DESKS.general);
 
   // Turnstile check (skip only if explicitly disabled in dev)
   if (env.TURNSTILE_SECRET_KEY) {
@@ -166,13 +205,15 @@ export async function onRequestPost({ request, env }) {
     message,
   ].join("\n");
 
+  const mail = interest
+    ? interestMail({ name, email, details })
+    : { subject, html, text };
+
   try {
     await sendEmail(env, {
       to,
-      replyTo: email,
-      subject,
-      html,
-      text,
+      replyTo: email || undefined,
+      ...mail,
     });
   } catch (err) {
     console.error("Send failed:", err);

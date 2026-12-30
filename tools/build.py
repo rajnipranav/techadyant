@@ -40,14 +40,14 @@ def build(html):
 def main():
     check = "--check" in sys.argv
     stale = []
-    for page in sorted(ROOT.glob("*.html")):
+    for page in sorted(p for p in ROOT.rglob("*.html") if not {"node_modules", ".wrangler", "partials", "tools"} & set(p.relative_to(ROOT).parts)):
         old = read(page)
         try:
             new = build(old)
         except ValueError as error:
             sys.exit(f"{page.name}: {error}")
         if new != old:
-            stale.append(page.name)
+            stale.append(page.relative_to(ROOT).as_posix())
             if not check:
                 page.write_text(new, encoding="utf-8", newline="\n")
     verb = "Out of date" if check else "Updated"

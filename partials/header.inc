@@ -6,6 +6,7 @@
     </a>
     <ul class="nav-links">
     <li><a href="/">Home</a></li>
+    <li><a href="/centre-of-excellence/">Centre of Excellence</a></li>
     <li><a href="/courses">Courses</a></li>
     <li><a href="/partnerships">Partnerships</a></li>
     <li><a href="/leadership">Leadership</a></li>
@@ -13,7 +14,7 @@
     <li><a href="/contact">Contact</a></li>
     <li><a href="https://labs.techadyant.com">Research Labs</a></li>
     </ul>
-    <a class="nav-cta" href="/contact" data-open-form>Enquire &rarr;</a>
+    <a class="nav-cta" href="/centre-of-excellence/#register">Register interest &rarr;</a>
     <button class="nav-toggle" type="button" aria-label="Open menu" aria-controls="navDrawer" aria-expanded="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
     </button>
@@ -26,6 +27,7 @@
 <aside class="nav-drawer" id="navDrawer" role="dialog" aria-modal="true" aria-label="Site menu">
   <ul>
     <li><a href="/">Home</a></li>
+    <li><a href="/centre-of-excellence/">Centre of Excellence</a></li>
     <li><a href="/courses">Courses</a></li>
     <li><a href="/partnerships">Partnerships</a></li>
     <li><a href="/leadership">Leadership</a></li>
@@ -33,5 +35,5 @@
     <li><a href="/contact">Contact</a></li>
     <li><a href="https://labs.techadyant.com">Research Labs</a></li>
   </ul>
-  <a class="drawer-cta" href="/contact" data-open-form>Enquire &rarr;</a>
+  <a class="drawer-cta" href="/centre-of-excellence/#register">Register interest &rarr;</a>
 </aside>

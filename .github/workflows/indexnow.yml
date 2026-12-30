@@ -45,6 +45,7 @@ jobs:
             case "$f" in
               404.html) return 1 ;;
               index.html) echo "${SITE}/" ;;
+              */index.html) echo "${SITE}/${f%index.html}" ;;
               *.html) echo "${SITE}/${f%.html}" ;;
               *) return 1 ;;
             esac

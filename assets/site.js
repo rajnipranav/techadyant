@@ -5,7 +5,7 @@ document.addEventListener('click', function(e){
   var el = e.target.closest('a, button');
   if (!el) return;
   var href = el.getAttribute('href') || '';
-  if (el.getAttribute('data-desk') === 'acit' || href === '#enquire-acit') track('register_interest_click', { page_path: location.pathname });
+  if (el.getAttribute('data-desk') === 'acit' || href === '#enquire-acit' || /#register$/.test(href)) track('register_interest_click', { page_path: location.pathname });
   if (/(^https?:\/\/(wa\.me|api\.whatsapp\.com|chat\.whatsapp\.com)\/)|^whatsapp:/.test(href)) track('whatsapp_click', { page_path: location.pathname });
 }, true);
 
@@ -13,7 +13,8 @@ document.addEventListener('click', function(e){
 (function(){
   var path = location.pathname.replace(/\.html$/, '').replace(/\/index$/, '/') || '/';
   document.querySelectorAll('.nav-links a, .nav-drawer li a').forEach(function(a){
-    if (a.getAttribute('href') === path) { a.classList.add('is-active'); a.setAttribute('aria-current', 'page'); }
+    var href = a.getAttribute('href');
+    if (href === path || (href.length > 1 && href.slice(-1) === '/' && path.indexOf(href) === 0)) { a.classList.add('is-active'); a.setAttribute('aria-current', 'page'); }
   });
   var year = document.getElementById('foot-year');
   if (year) year.textContent = new Date().getFullYear();
@@ -43,7 +44,7 @@ document.addEventListener('click', function(e){
     if (e.key === 'Escape' && drawer.classList.contains('is-open')) setOpen(false);
   });
   window.addEventListener('resize', function(){
-    if (window.innerWidth >= 860) setOpen(false);
+    if (window.innerWidth >= 1180) setOpen(false);
   });
 })();
 
@@ -82,7 +83,8 @@ document.addEventListener('click', function(e){
   // The security check is only needed with the form, so it loads on first open.
   var turnstileRequested = false;
   function loadTurnstile(){
-    if (turnstileRequested) return;
+    if (turnstileRequested || window.turnstile) return;
+    if (document.querySelector('script[src*="turnstile/v0/api.js"]')) return;
     turnstileRequested = true;
     var s = document.createElement('script');
     s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
@@ -205,5 +207,62 @@ document.addEventListener('click', function(e){
       submit.disabled = false;
       submitLabel.textContent = 'Send enquiry';
     });
+  });
+})();
+
+/* Register-interest form on the centre pages */
+(function(){
+  var form = document.getElementById('interestForm');
+  if (!form) return;
+  var status = form.querySelector('.if-status');
+  var button = form.querySelector('button[type="submit"]');
+  var token = '';
+  window.onInterestToken = function(t){ token = t; };
+  window.onInterestExpire = function(){ token = ''; };
+
+  // Load the security check only when someone gets near the form.
+  var requested = false;
+  function load(){
+    if (requested) return;
+    requested = true;
+    if (window.turnstile || document.querySelector('script[src*="turnstile/v0/api.js"]')) return;
+    var s = document.createElement('script');
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+    s.async = true;
+    document.head.appendChild(s);
+  }
+  form.addEventListener('focusin', load);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function(entries, obs){
+      if (entries[0].isIntersecting) { load(); obs.disconnect(); }
+    }, { rootMargin: '300px' }).observe(form);
+  } else { load(); }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    status.textContent = '';
+    var f = form.elements;
+    var data = { type: 'interest', desk: 'acit', consent: f.consent.checked, turnstileToken: token };
+    ['name', 'mobile', 'email', 'district', 'programme', 'education', 'role', 'website'].forEach(function(k){ data[k] = f[k].value.trim(); });
+    var missing = ['name', 'mobile', 'district', 'programme', 'education', 'role'].filter(function(k){ return !data[k]; });
+    if (missing.length) { status.textContent = 'Please fill in every field marked *.'; f[missing[0]].focus(); return; }
+    if (!data.consent) { status.textContent = 'Please tick the consent box so we can contact you.'; f.consent.focus(); return; }
+    button.disabled = true;
+    fetch('/api/contact', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) })
+      .then(function(r){ return r.json().then(function(j){ return { ok: r.ok && j.ok, error: j.error }; }); })
+      .then(function(res){
+        if (!res.ok) throw new Error(res.error || '');
+        track('enquiry_submit', { desk: 'acit', form: 'register_interest' });
+        form.hidden = true;
+        var thanks = document.getElementById('interestThanks');
+        thanks.hidden = false;
+        thanks.focus();
+      })
+      .catch(function(err){
+        status.textContent = err.message || 'We could not send this just now. Please try again, or email info@techadyant.com.';
+        button.disabled = false;
+        token = '';
+        if (window.turnstile) { try { window.turnstile.reset(); } catch (x) {} }
+      });
   });
 })();

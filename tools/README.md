@@ -6,7 +6,7 @@ live once in `partials/`. After editing them, or `assets/site.css` or
 
     python tools/build.py
 
-Then commit the changed pages too. `python tools/build.py --check` lists pages
+Pages in subfolders are included. Then commit the changed pages too. `python tools/build.py --check` lists pages
 that are out of date without changing them. Do not edit the text between
 `<!-- site:... -->` markers in a page; it is overwritten.
 
