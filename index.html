@@ -53,7 +53,6 @@
   .eyebrow { display: inline-flex !important; align-items: center !important; gap: 10px !important; padding: 6px 16px !important; border-radius: 30px !important; font-size: 13px !important; font-family: "Inter", sans-serif !important; font-weight: 600 !important; letter-spacing: 0.15em !important; background: rgba(230, 209, 160, 0.08) !important; border: 1px solid rgba(230, 209, 160, 0.25) !important; color: var(--brass-glow) !important; margin-bottom: 24px !important; backdrop-filter: blur(4px) !important; text-transform: uppercase !important; position: relative !important; z-index: 5 !important; }
   .acit-hero h1.hero-title { max-width: 24ch; }
   .acit-hero { padding-top: 116px; }
-  .acit-lab-head img { aspect-ratio: 16/10; object-fit: cover; }
   .acit-figure { margin: clamp(32px,5vw,48px) 0 0; }
   .acit-figure img { width: 100%; border-radius: var(--radius); box-shadow: 0 24px 60px rgba(0,0,0,.35); }
   .acit-figure figcaption, .acit-note { font-size: 12.5px; opacity: .75; margin-top: 10px; }
@@ -64,22 +63,8 @@
   .acit-jump { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
   .acit-jump a { border: 1px solid var(--line); border-radius: 999px; padding: 9px 16px; font-size: 14px; font-weight: 600; color: var(--teal-dark); }
   .acit-jump a:hover { border-color: var(--brass); }
-  .acit-lab { border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(18px,3vw,32px); margin-bottom: 28px; background: #fff; scroll-margin-top: 96px; }
-  .acit-lab h3 { font-family: "Fraunces",Georgia,serif; font-size: clamp(22px,2.6vw,28px); color: var(--ink); margin: 0 0 6px; }
-  .acit-lab-head { display: grid; grid-template-columns: minmax(0,5fr) minmax(0,6fr); gap: 28px; align-items: start; }
-  .acit-lab-head img { width: 100%; border-radius: var(--radius); }
-  .acit-meta { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--brass-dark); margin: 0 0 10px; }
-  .acit-roles { font-size: 14.5px; }
-  .acit-courses { list-style: none; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: repeat(auto-fill,minmax(290px,1fr)); gap: 14px; }
-  .acit-courses li { background: var(--panel); border-radius: var(--radius); padding: 16px 18px; }
-  .acit-courses h4 { margin: 0 0 8px; font-size: 16px; color: var(--ink); line-height: 1.35; }
-  .acit-hours { display: inline-block; font-size: 12px; font-weight: 700; color: var(--teal); border: 1px solid var(--teal); border-radius: 999px; padding: 1px 10px; }
-  .acit-courses p { margin: 10px 0 0; font-size: 14.5px; }
   .acit-faq details { border-bottom: 1px solid var(--line); padding: 14px 0; }
   .acit-faq summary { cursor: pointer; font-weight: 600; color: var(--ink); }
-  @media (max-width: 760px) {
-    .acit-lab-head { grid-template-columns: 1fr; }
-  }
   header.hero.acit-hero { display: flex; flex-direction: column; padding: 0 0 48px; overflow: hidden; }
   header.hero.acit-hero::after { display: none; }
   .acit-hero-media { position: relative; margin: 0; height: clamp(280px, 46vh, 460px); overflow: hidden; }
@@ -162,7 +147,7 @@
     </a>
     <ul class="nav-links">
     <li><a href="/">Home</a></li>
-    <li><a href="/#courses">Courses</a></li>
+    <li><a href="/courses">Courses</a></li>
     <li><a href="/partnerships">Partnerships</a></li>
     <li><a href="/leadership">Leadership</a></li>
     <li><a href="/compliance">Compliance</a></li>
@@ -182,7 +167,7 @@
 <aside class="nav-drawer" id="navDrawer" role="dialog" aria-modal="true" aria-label="Site menu">
   <ul>
     <li><a href="/">Home</a></li>
-    <li><a href="/#courses">Courses</a></li>
+    <li><a href="/courses">Courses</a></li>
     <li><a href="/partnerships">Partnerships</a></li>
     <li><a href="/leadership">Leadership</a></li>
     <li><a href="/compliance">Compliance</a></li>
@@ -205,7 +190,7 @@
     <p class="hero-sub">A hands-on skill development centre being set up at Tajapur (H), Tikota Taluk, by TechAdyant with Tech Catalyst and its technology partners. Four laboratories, 27 courses, and training close to home.</p>
     <div class="cta-row">
       <a class="btn btn-primary" href="#enquire-acit" data-open-form data-desk="acit">Register your interest <span class="arrow">&rarr;</span></a>
-      <a class="btn btn-ghost" href="#courses">See all courses <span class="arrow">&rarr;</span></a>
+      <a class="btn btn-ghost" href="/courses">See all courses <span class="arrow">&rarr;</span></a>
     </div>
   </div>
 </header>
@@ -246,93 +231,14 @@
     <div class="section-head">
       <span class="section-eyebrow">Courses</span>
       <h2>Four labs, 26 technical courses, and soft skills for everyone</h2>
-      <p class="section-lead">Course hours and content are as currently planned and may be revised before admissions open.</p>
     </div>
-    <nav class="acit-jump" aria-label="Jump to a lab"><a href="#ai">AI &amp; Quantum Computing</a><a href="#drone">Drone &amp; Smart Manufacturing</a><a href="#re">Reverse Engineering</a><a href="#agri">Agri Tech (CIDSA)</a></nav>
-    <article class="acit-lab" id="ai">
-      <div class="acit-lab-head">
-        <img src="/assets/acit/ai.jpg" alt="Artist's impression of the AI &amp; Quantum Computing Lab" loading="lazy">
-        <div>
-          <h3>AI &amp; Quantum Computing Lab</h3>
-          <p class="acit-meta">7 courses &middot; about 1,200 sq ft</p>
-          <p>Applied artificial intelligence for farming and engineering, with a working introduction to quantum programming.</p>
-          <p class="acit-roles"><b>Job roles:</b> AI Application Developer, Data &amp; AI Analyst, Quantum Computing Trainee</p>
-        </div>
-      </div>
-      <ul class="acit-courses">
-        <li><h4>AI for Agriculture</h4><span class="acit-hours">180 hours</span><p>Spot crop stress, pests and disease from images, and predict yields from field and weather data.</p></li>
-        <li><h4>AI for Reverse Engineering</h4><span class="acit-hours">150 hours</span><p>Use AI to turn 3D scans into CAD models and flag defects in parts.</p></li>
-        <li><h4>Quantum Computing</h4><span class="acit-hours">60 hours</span><p>Qubits, quantum circuits and basic algorithms, practised on simulators.</p></li>
-        <li><h4>Artificial Intelligence and Machine Learning</h4><span class="acit-hours">120 hours</span><p>Python, statistics, neural networks, and how to train and test models.</p></li>
-        <li><h4>Generative AI and Large Language Models</h4><span class="acit-hours">120 hours</span><p>Prompting, retrieval, fine-tuning and building a simple AI assistant.</p></li>
-        <li><h4>Computer Vision and Image Analytics</h4><span class="acit-hours">120 hours</span><p>Teach computers to classify, detect and measure objects in images.</p></li>
-        <li><h4>Edge AI and Embedded Intelligence</h4><span class="acit-hours">90 hours</span><p>Fit AI models onto small devices used in fields and workshops.</p></li>
-      </ul>
-    </article>
-    <article class="acit-lab" id="drone">
-      <div class="acit-lab-head">
-        <img src="/assets/acit/drone.jpg" alt="Artist's impression of the Drone &amp; Smart Manufacturing Lab" loading="lazy">
-        <div>
-          <h3>Drone &amp; Smart Manufacturing Lab</h3>
-          <p class="acit-meta">7 courses &middot; about 1,800 sq ft</p>
-          <p>Build and repair drones, and work with the automation, robotics and connected machines of a modern factory.</p>
-          <p class="acit-roles"><b>Job roles:</b> Drone Assembly Technician, Drone Maintenance Technician, Industrial Automation Technician</p>
-        </div>
-      </div>
-      <ul class="acit-courses">
-        <li><h4>Drone Manufacturing</h4><span class="acit-hours">150 hours</span><p>Airframes, motors, flight controllers and batteries: assemble, calibrate and test a drone.</p></li>
-        <li><h4>Drone Repair and Maintenance</h4><span class="acit-hours">90 hours</span><p>Find and fix faults, read flight logs, care for batteries and keep service records.</p></li>
-        <li><h4>Industrial Automation</h4><span class="acit-hours">120 hours</span><p>Sensors, actuators, PLCs and operator screens: wire, program and troubleshoot.</p></li>
-        <li><h4>Industrial Robotics and Collaborative Robots</h4><span class="acit-hours">120 hours</span><p>Program robots and cobots safely for tasks such as pick-and-place and machine tending.</p></li>
-        <li><h4>PLC, SCADA and HMI Programming</h4><span class="acit-hours">120 hours</span><p>Control a process with a PLC and monitor it from a supervisory system.</p></li>
-        <li><h4>Industrial IoT and Industry 4.0</h4><span class="acit-hours">90 hours</span><p>Connect machines, collect live data and build production dashboards.</p></li>
-        <li><h4>Smart Manufacturing and Predictive Maintenance</h4><span class="acit-hours">120 hours</span><p>Use machine data to detect faults early and plan maintenance.</p></li>
-      </ul>
-    </article>
-    <article class="acit-lab" id="re">
-      <div class="acit-lab-head">
-        <img src="/assets/acit/reverse.jpg" alt="Artist's impression of the Reverse Engineering Lab" loading="lazy">
-        <div>
-          <h3>Reverse Engineering Lab</h3>
-          <p class="acit-meta">6 courses &middot; about 1,400 sq ft</p>
-          <p>Design drones and parts, scan and measure real components, and test designs virtually before making them.</p>
-          <p class="acit-roles"><b>Job roles:</b> CAD Design Technician, 3D Scanning &amp; Metrology Technician, Digital Twin &amp; ADAS Trainee</p>
-        </div>
-      </div>
-      <ul class="acit-courses">
-        <li><h4>Drone Design</h4><span class="acit-hours">120 hours</span><p>Aerodynamics, materials and CAD: design an airframe, prototype it and improve it.</p></li>
-        <li><h4>3D Scanning and CAD</h4><span class="acit-hours">150 hours</span><p>Scan physical parts, rebuild them as CAD models and prepare inspection reports.</p></li>
-        <li><h4>ADAS and Digital Twin</h4><span class="acit-hours">180 hours</span><p>Driver-assistance sensors, virtual testing and digital copies of real assemblies.</p></li>
-        <li><h4>Computer-Aided Engineering and Simulation</h4><span class="acit-hours">120 hours</span><p>Simulate stress, heat and vibration to compare designs.</p></li>
-        <li><h4>Additive Manufacturing and 3D Printing</h4><span class="acit-hours">90 hours</span><p>Prepare, print and finish prototypes and working parts.</p></li>
-        <li><h4>Industrial Metrology and Quality Inspection</h4><span class="acit-hours">90 hours</span><p>Tolerances, coordinate measuring machines and reporting against drawings.</p></li>
-      </ul>
-    </article>
-    <article class="acit-lab" id="agri">
-      <div class="acit-lab-head">
-        <img src="/assets/acit/agri.jpg" alt="Artist's impression of the Agri Tech Lab (CIDSA)" loading="lazy">
-        <div>
-          <h3>Agri Tech Lab (CIDSA)</h3>
-          <p class="acit-meta">6 courses &middot; about 1,400 sq ft</p>
-          <p>Drones, sensors and data for better farming, suited to the crops and conditions of North Karnataka.</p>
-          <p class="acit-roles"><b>Job roles:</b> Agri-Drone Application Specialist, Precision Agriculture Technician, Smart Farming Technician</p>
-        </div>
-      </div>
-      <ul class="acit-courses">
-        <li><h4>Agri-Drone Applications</h4><span class="acit-hours">90 hours</span><p>Plan spraying and survey flights and turn the images into field maps.</p></li>
-        <li><h4>Smart Farming</h4><span class="acit-hours">120 hours</span><p>Set up soil and weather sensors and use their readings to schedule irrigation.</p></li>
-        <li><h4>Geospatial Intelligence, GIS and Remote Sensing</h4><span class="acit-hours">120 hours</span><p>Turn satellite and drone images into crop and land-use maps.</p></li>
-        <li><h4>Precision Agriculture and Variable Rate Technology</h4><span class="acit-hours">60 hours</span><p>Map how fields vary and plan inputs zone by zone.</p></li>
-        <li><h4>Agricultural Automation and IoT</h4><span class="acit-hours">120 hours</span><p>Automate irrigation and polyhouse climate control, including solar-powered devices.</p></li>
-        <li><h4>Digital Agronomy and Crop Health Analytics</h4><span class="acit-hours">150 hours</span><p>Diagnose crop problems from data and prepare advice for growers.</p></li>
-      </ul>
-    </article>
-    <article class="acit-lab acit-soft">
-      <h3>Soft Skills, Entrepreneurship and Industry Readiness</h3>
-      <p class="acit-meta">Built into every course</p>
-      <p>Communication, teamwork, workplace safety, r&eacute;sum&eacute; and interview practice, and an introduction to entrepreneurship.</p>
-    </article>
-    <p class="acit-note">Images are artist&rsquo;s impressions.</p>
+    <div class="partner-grid">
+      <div class="partner"><h4><a href="/courses#ai">AI &amp; Quantum Computing Lab</a></h4><p>7 courses</p></div>
+      <div class="partner"><h4><a href="/courses#drone">Drone &amp; Smart Manufacturing Lab</a></h4><p>7 courses</p></div>
+      <div class="partner"><h4><a href="/courses#re">Reverse Engineering Lab</a></h4><p>6 courses</p></div>
+      <div class="partner"><h4><a href="/courses#agri">Agri Tech Lab (CIDSA)</a></h4><p>6 courses</p></div>
+    </div>
+    <div class="acit-jump" style="margin:28px 0 0"><a href="/courses">See all courses and hours &rarr;</a></div>
   </div>
 </section>
 
@@ -403,7 +309,7 @@
       <h4>Explore</h4>
       <ul>
         <li><a href="/">Home</a></li>
-        <li><a href="/#courses">Courses</a></li>
+        <li><a href="/courses">Courses</a></li>
         <li><a href="/partnerships">Partnerships</a></li>
         <li><a href="/leadership">Leadership</a></li>
         <li><a href="/compliance">Compliance</a></li>

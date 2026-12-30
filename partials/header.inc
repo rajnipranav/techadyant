@@ -6,7 +6,7 @@
     </a>
     <ul class="nav-links">
     <li><a href="/">Home</a></li>
-    <li><a href="/#courses">Courses</a></li>
+    <li><a href="/courses">Courses</a></li>
     <li><a href="/partnerships">Partnerships</a></li>
     <li><a href="/leadership">Leadership</a></li>
     <li><a href="/compliance">Compliance</a></li>
@@ -26,7 +26,7 @@
 <aside class="nav-drawer" id="navDrawer" role="dialog" aria-modal="true" aria-label="Site menu">
   <ul>
     <li><a href="/">Home</a></li>
-    <li><a href="/#courses">Courses</a></li>
+    <li><a href="/courses">Courses</a></li>
     <li><a href="/partnerships">Partnerships</a></li>
     <li><a href="/leadership">Leadership</a></li>
     <li><a href="/compliance">Compliance</a></li>

@@ -12,7 +12,7 @@
       <h4>Explore</h4>
       <ul>
         <li><a href="/">Home</a></li>
-        <li><a href="/#courses">Courses</a></li>
+        <li><a href="/courses">Courses</a></li>
         <li><a href="/partnerships">Partnerships</a></li>
         <li><a href="/leadership">Leadership</a></li>
         <li><a href="/compliance">Compliance</a></li>
