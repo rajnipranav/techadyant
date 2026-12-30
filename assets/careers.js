@@ -45,13 +45,18 @@
         Object.keys(render).forEach(function(kind){
           var box = document.getElementById(kind + 'List');
           if (!data[kind].length) return;
+          box.closest('section').hidden = false;
           box.textContent = '';
           box.className = 'c-grid';
           data[kind].forEach(function(item){ box.appendChild(render[kind](item)); });
         });
       })
       .catch(function(){
-        Object.keys(render).forEach(function(kind){ document.getElementById(kind + 'List').textContent = 'We could not load this just now. Please try again later.'; });
+        Object.keys(render).forEach(function(kind){
+          var box = document.getElementById(kind + 'List');
+          box.textContent = 'We could not load this just now. Please try again later.';
+          box.closest('section').hidden = false;
+        });
       });
   }
 

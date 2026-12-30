@@ -330,6 +330,8 @@ header.hero { padding-top: 116px; }
 .c-empty { border: 1px dashed #94A3B8; border-radius: var(--radius); padding: 24px; max-width: 720px; }
 .c-card .c-foot { font-size: 12.5px; margin-top: 10px; }
 .c-card p a { text-decoration: underline; }
+.c-path p + p { margin-top: 10px; }
+.c-note { margin-top: 24px; }
 header.hero .hero-sub a { color: #fff; text-decoration: underline; }
 .if-areas { border: 0; padding: 0; margin: 18px 0; display: flex; flex-wrap: wrap; gap: 10px 22px; }
 .if-areas legend { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
