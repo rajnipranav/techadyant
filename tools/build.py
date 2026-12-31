@@ -32,7 +32,7 @@ def build(html):
         if count != 1:
             raise ValueError(f"expected one site:{part} marker pair, found {count}")
     # /assets/ is cached for a year, so the address must change with the file.
-    for name in ("site.css", "site.js"):
+    for name in ("site.css", "site.js", "careers.js"):
         html = re.sub(rf"/assets/{re.escape(name)}(\?v=[0-9a-f]+)?", f"/assets/{name}?v={version(name)}", html)
     return html
 
